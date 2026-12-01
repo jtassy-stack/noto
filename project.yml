@@ -21,9 +21,18 @@ settings:
     CODE_SIGN_STYLE: Automatic
 
 packages:
+  # Both pinned exactly: no Package.resolved is committed (the .xcodeproj is
+  # generated), so a floating range picks up whatever was released last.
+  # SwiftMail >= 1.16 depends on a swift-nio-imap revision (SPM skips it in a
+  # version range) and swift-nio-imap 0.5.0 (2026-11-13) requires iOS 18,
+  # which broke the build (deployment target iOS 17). 1.15.0 + 0.4.0 is the
+  # last pair that supports iOS 17. Bump together, deliberately.
   SwiftMail:
     url: https://github.com/Cocoanetics/SwiftMail
-    from: "1.5.1"
+    exactVersion: "1.15.0"
+  swift-nio-imap:
+    url: https://github.com/apple/swift-nio-imap
+    exactVersion: "0.4.0"
 
 targets:
   Noto:
