@@ -1,0 +1,17 @@
+[package]
+name = "noto-e2ee-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Prototype only: proves that matrix-rust-sdk (the same core the Swift and
+# Kotlin bindings wrap) encrypts end to end against our homeserver + family
+# policy module. Not part of the iOS app build.
+
+[dependencies]
+anyhow = "1"
+matrix-sdk = "0.20"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+serde_json = "1"
+tempfile = "3"
